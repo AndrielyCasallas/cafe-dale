@@ -1,0 +1,4 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {EvidencesScreen} from '@/components/coffee/Screens';
+export const Route=createFileRoute('/evidencias')({validateSearch:(s:Record<string,unknown>)=>({type:typeof s['type']==='string'?s['type']:''}),head:()=>({meta:[{title:'Evidencias de tu café | Cosecha Conecta'},{name:'description',content:'Fotos, notas de voz y registros de cada cosecha, guardados en tu dispositivo.'},{property:'og:title',content:'Evidencias de tu café | Cosecha Conecta'},{property:'og:description',content:'La memoria de tu finca en fotos, audios y notas.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:EvidencePage});
+function EvidencePage(){const search=Route.useSearch();const navigate=Route.useNavigate();return <EvidencesScreen type={search.type} onType={type=>void navigate({search:{type},replace:true})}/>;}

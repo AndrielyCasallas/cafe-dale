@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {RegionsScreen} from '@/components/coffee/Screens';
+export const Route=createFileRoute('/regiones')({head:()=>({meta:[{title:'Regiones y fincas | Cosecha Conecta'},{name:'description',content:'Conoce las fincas y regiones que dan origen a cada cosecha de café colombiano.'},{property:'og:title',content:'Regiones y fincas | Cosecha Conecta'},{property:'og:description',content:'Huila, Nariño, Cauca y más orígenes del café colombiano.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:RegionsScreen});

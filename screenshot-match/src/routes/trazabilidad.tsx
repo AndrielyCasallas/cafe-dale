@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {PricesScreen} from '@/components/coffee/Screens';
+export const Route=createFileRoute('/trazabilidad')({head:()=>({meta:[{title:'Trazabilidad de precios | Cosecha Conecta'},{name:'description',content:'El historial del café por kilogramo, bulto y carga, desde el origen hasta su destino.'},{property:'og:title',content:'Trazabilidad de precios | Cosecha Conecta'},{property:'og:description',content:'Sigue el valor del café colombiano en cada fase.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:PricesScreen});

@@ -8,12 +8,18 @@ Desde la raíz del proyecto, el Compose principal levanta la API y el frontend
 y reutiliza MySQL, sin crear otro servidor de base de datos:
 
 ```sh
-cd ..
+git clone git@github.com:AndrielyCasallas/cafe-dale.git /opt/cafe-dale
+cd /opt/cafe-dale
 cp .env.example .env
-# Configure la conexión MySQL existente y los puertos en el .env de la raíz.
+# Configure MYSQL_* y JWT_SECRET en el .env; no lo suba al repositorio.
+test -f screenshot-match/Dockerfile
 docker compose up -d --build
-cd backend
 ```
+
+Despliegue siempre el repositorio completo. El frontend vive en
+`screenshot-match/` y ese directorio debe contener su `Dockerfile`; copiar
+únicamente `backend/` o clonar sin los archivos del frontend hace que Docker
+falle al construir el servicio frontend.
 
 La aplicación web escucha en `http://localhost:3000`; la API en
 `http://localhost:8081` (Swagger en `/swagger/index.html`, salud en `/health`).
@@ -30,7 +36,7 @@ docker compose --env-file ../.env up --build
 
 ### MySQL en otro contenedor o proyecto Compose
 
-Los contenedores de proyectos Compose distintos no comparten DNS ni red automáticamente. Conecta la API y MySQL a una red Docker externa común y usa el alias del servicio de MySQL como `DB_HOST` (por ejemplo, `mysql`). Si la red ya existe, configura su nombre en `.env` como `DB_DOCKER_NETWORK` y arranca la API con el overlay:
+Los contenedores de proyectos Compose distintos no comparten DNS ni red automáticamente. Conecta la API y MySQL a una red Docker externa común y usa el alias del servicio MySQL como `MYSQL_HOST` (por ejemplo, `mysql`). Si la red ya existe, define `DB_DOCKER_NETWORK` al ejecutar Compose y usa el overlay:
 
 ```sh
 docker compose --env-file ../.env -f docker-compose.yml -f docker-compose.external-db.yml up --build -d
