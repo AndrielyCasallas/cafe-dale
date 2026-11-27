@@ -1,0 +1,1382 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API REST de trazabilidad y comercialización de café.",
+        "title": "Trazabilidad Cafetera API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/api/auth/login": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "autenticacion"
+                ],
+                "summary": "Iniciar sesión",
+                "parameters": [
+                    {
+                        "description": "Credenciales",
+                        "name": "credenciales",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.loginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "autenticacion"
+                ],
+                "summary": "Obtener perfil autenticado",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/register": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "autenticacion"
+                ],
+                "summary": "Registrar usuario",
+                "parameters": [
+                    {
+                        "description": "Datos de registro",
+                        "name": "usuario",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.registerRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.User"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cosechas": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "cosechas"
+                ],
+                "summary": "Listar cosechas",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Filtrar por región",
+                        "name": "region_id",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Filtrar por fase",
+                        "name": "fase_actual",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filtrar por estado",
+                        "name": "estado",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.HarvestResponse"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "cosechas"
+                ],
+                "summary": "Crear cosecha e inicializar fase 1",
+                "parameters": [
+                    {
+                        "description": "Datos de cosecha",
+                        "name": "cosecha",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.harvestRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.HarvestResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cosechas/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "cosechas"
+                ],
+                "summary": "Consultar cosecha completa",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de cosecha",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/handlers.harvestDetailResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cosechas/{id}/fases": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "fases"
+                ],
+                "summary": "Registrar o actualizar una fase",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de cosecha",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Datos de fase",
+                        "name": "fase",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.phaseRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Phase"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cosechas/{id}/fases/{faseId}/evidencias": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json",
+                    "multipart/form-data"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "evidencias"
+                ],
+                "summary": "Agregar evidencia de texto o archivo a una fase",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de cosecha",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "integer",
+                        "description": "ID de fase",
+                        "name": "faseId",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "type": "file",
+                        "description": "Archivo de foto o audio",
+                        "name": "file",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "foto o audio",
+                        "name": "tipo_evidencia",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Título de evidencia",
+                        "name": "titulo",
+                        "in": "formData"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Duración del audio",
+                        "name": "duracion_segundos",
+                        "in": "formData"
+                    },
+                    {
+                        "description": "Nota de texto",
+                        "name": "contenido_texto",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/handlers.textEvidenceRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.Evidence"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/cosechas/{id}/precios": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "precios"
+                ],
+                "summary": "Registrar compraventa y equivalencias de peso/precio",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID de cosecha",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Datos de compraventa",
+                        "name": "transaccion",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.priceRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.PriceResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/fincas": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "fincas"
+                ],
+                "summary": "Listar fincas",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.Farm"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "fincas"
+                ],
+                "summary": "Crear finca",
+                "parameters": [
+                    {
+                        "description": "Datos de finca",
+                        "name": "finca",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.farmRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.Farm"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/regiones": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "regiones"
+                ],
+                "summary": "Listar regiones",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/models.Region"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "regiones"
+                ],
+                "summary": "Crear región",
+                "parameters": [
+                    {
+                        "description": "Datos de región",
+                        "name": "region",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.regionRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/models.Region"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/usuarios": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "usuarios"
+                ],
+                "summary": "Listar participantes disponibles para compraventas",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/handlers.tradeParticipant"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sistema"
+                ],
+                "summary": "Estado de la API y base de datos",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Service Unavailable",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "handlers.farmRequest": {
+            "type": "object",
+            "required": [
+                "altitud_msnm",
+                "nombre_finca",
+                "region_id"
+            ],
+            "properties": {
+                "altitud_msnm": {
+                    "type": "integer"
+                },
+                "certificaciones": {
+                    "type": "string"
+                },
+                "hectareas_cafe": {
+                    "type": "number"
+                },
+                "nombre_finca": {
+                    "type": "string"
+                },
+                "productor_id": {
+                    "type": "integer"
+                },
+                "region_id": {
+                    "type": "integer"
+                },
+                "vereda": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.harvestDetailResponse": {
+            "type": "object",
+            "properties": {
+                "codigo_cosecha": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "equivalencias_peso": {
+                    "$ref": "#/definitions/models.WeightEquivalences"
+                },
+                "estado": {
+                    "type": "string"
+                },
+                "fase_actual": {
+                    "type": "integer"
+                },
+                "fases": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Phase"
+                    }
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "finca": {
+                    "$ref": "#/definitions/models.Farm"
+                },
+                "finca_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "intermediario": {
+                    "$ref": "#/definitions/models.User"
+                },
+                "intermediario_id": {
+                    "type": "integer"
+                },
+                "nombre_fase_actual": {
+                    "type": "string"
+                },
+                "peso_actual_kg": {
+                    "type": "number"
+                },
+                "peso_inicial_kg": {
+                    "type": "number"
+                },
+                "proceso": {
+                    "type": "string"
+                },
+                "productor": {
+                    "$ref": "#/definitions/models.User"
+                },
+                "productor_id": {
+                    "type": "integer"
+                },
+                "trazabilidad_precios": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.PriceResponse"
+                    }
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "variedad": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.harvestRequest": {
+            "type": "object",
+            "required": [
+                "codigo_cosecha",
+                "finca_id",
+                "peso_inicial_kg",
+                "proceso",
+                "variedad"
+            ],
+            "properties": {
+                "codigo_cosecha": {
+                    "type": "string"
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "finca_id": {
+                    "type": "integer"
+                },
+                "intermediario_id": {
+                    "type": "integer"
+                },
+                "peso_inicial_kg": {
+                    "type": "number"
+                },
+                "proceso": {
+                    "type": "string"
+                },
+                "productor_id": {
+                    "type": "integer"
+                },
+                "variedad": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.loginRequest": {
+            "type": "object",
+            "required": [
+                "email",
+                "password"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.phaseRequest": {
+            "type": "object",
+            "required": [
+                "numero_fase"
+            ],
+            "properties": {
+                "datos_tecnicos": {
+                    "type": "object"
+                },
+                "fecha_fin": {
+                    "type": "string"
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "numero_fase": {
+                    "type": "integer",
+                    "maximum": 6,
+                    "minimum": 1
+                },
+                "observaciones": {
+                    "type": "string"
+                },
+                "peso_entrada_kg": {
+                    "type": "number"
+                },
+                "peso_salida_kg": {
+                    "type": "number"
+                }
+            }
+        },
+        "handlers.priceRequest": {
+            "type": "object",
+            "required": [
+                "comprador_id",
+                "numero_fase",
+                "peso_negociado_kg",
+                "precio_por_kg",
+                "vendedor_id"
+            ],
+            "properties": {
+                "comprador_id": {
+                    "type": "integer"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "notas_transaccion": {
+                    "type": "string"
+                },
+                "numero_fase": {
+                    "type": "integer",
+                    "maximum": 6,
+                    "minimum": 1
+                },
+                "peso_negociado_kg": {
+                    "type": "number"
+                },
+                "precio_por_kg": {
+                    "type": "number"
+                },
+                "unidad_referencia": {
+                    "type": "string"
+                },
+                "vendedor_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "handlers.regionRequest": {
+            "type": "object",
+            "required": [
+                "departamento",
+                "nombre"
+            ],
+            "properties": {
+                "departamento": {
+                    "type": "string"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.registerRequest": {
+            "type": "object",
+            "required": [
+                "email",
+                "nombre_completo",
+                "password",
+                "rol"
+            ],
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "nombre_completo": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string",
+                    "minLength": 8
+                },
+                "region_id": {
+                    "type": "integer"
+                },
+                "rol": {
+                    "type": "string"
+                },
+                "telefono": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.textEvidenceRequest": {
+            "type": "object",
+            "required": [
+                "contenido_texto",
+                "tipo_evidencia"
+            ],
+            "properties": {
+                "contenido_texto": {
+                    "type": "string"
+                },
+                "tipo_evidencia": {
+                    "type": "string"
+                },
+                "titulo": {
+                    "type": "string"
+                }
+            }
+        },
+        "handlers.tradeParticipant": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "nombre_completo": {
+                    "type": "string"
+                },
+                "rol": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Evidence": {
+            "type": "object",
+            "properties": {
+                "archivo_url": {
+                    "type": "string"
+                },
+                "autor_id": {
+                    "type": "integer"
+                },
+                "contenido_texto": {
+                    "type": "string"
+                },
+                "cosecha_fase_id": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "duracion_segundos": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "mime_type": {
+                    "type": "string"
+                },
+                "tipo_evidencia": {
+                    "type": "string"
+                },
+                "titulo": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Farm": {
+            "type": "object",
+            "properties": {
+                "altitud_msnm": {
+                    "type": "integer"
+                },
+                "certificaciones": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "hectareas_cafe": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nombre_finca": {
+                    "type": "string"
+                },
+                "productor": {
+                    "$ref": "#/definitions/models.User"
+                },
+                "productor_id": {
+                    "type": "integer"
+                },
+                "region": {
+                    "$ref": "#/definitions/models.Region"
+                },
+                "region_id": {
+                    "type": "integer"
+                },
+                "vereda": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.HarvestResponse": {
+            "type": "object",
+            "properties": {
+                "codigo_cosecha": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "equivalencias_peso": {
+                    "$ref": "#/definitions/models.WeightEquivalences"
+                },
+                "estado": {
+                    "type": "string"
+                },
+                "fase_actual": {
+                    "type": "integer"
+                },
+                "fases": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Phase"
+                    }
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "finca": {
+                    "$ref": "#/definitions/models.Farm"
+                },
+                "finca_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "intermediario": {
+                    "$ref": "#/definitions/models.User"
+                },
+                "intermediario_id": {
+                    "type": "integer"
+                },
+                "nombre_fase_actual": {
+                    "type": "string"
+                },
+                "peso_actual_kg": {
+                    "type": "number"
+                },
+                "peso_inicial_kg": {
+                    "type": "number"
+                },
+                "proceso": {
+                    "type": "string"
+                },
+                "productor": {
+                    "$ref": "#/definitions/models.User"
+                },
+                "productor_id": {
+                    "type": "integer"
+                },
+                "trazabilidad_precios": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Price"
+                    }
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "variedad": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.Phase": {
+            "type": "object",
+            "properties": {
+                "cosecha_id": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "datos_tecnicos": {
+                    "type": "object"
+                },
+                "evidencias": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Evidence"
+                    }
+                },
+                "fecha_fin": {
+                    "type": "string"
+                },
+                "fecha_inicio": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nombre_fase": {
+                    "type": "string"
+                },
+                "numero_fase": {
+                    "type": "integer"
+                },
+                "observaciones": {
+                    "type": "string"
+                },
+                "peso_entrada_kg": {
+                    "type": "number"
+                },
+                "peso_salida_kg": {
+                    "type": "number"
+                },
+                "responsable_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.Price": {
+            "type": "object",
+            "properties": {
+                "comprador_id": {
+                    "type": "integer"
+                },
+                "cosecha_id": {
+                    "type": "integer"
+                },
+                "fecha_transaccion": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "notas_transaccion": {
+                    "type": "string"
+                },
+                "numero_fase": {
+                    "type": "integer"
+                },
+                "peso_negociado_kg": {
+                    "type": "number"
+                },
+                "precio_por_kg": {
+                    "type": "number"
+                },
+                "unidad_referencia": {
+                    "type": "string"
+                },
+                "valor_total": {
+                    "type": "number"
+                },
+                "vendedor_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.PriceResponse": {
+            "type": "object",
+            "properties": {
+                "comprador_id": {
+                    "type": "integer"
+                },
+                "cosecha_id": {
+                    "type": "integer"
+                },
+                "equivalencias_peso": {
+                    "$ref": "#/definitions/models.WeightEquivalences"
+                },
+                "equivalencias_precio": {
+                    "type": "object",
+                    "properties": {
+                        "valor_por_bulto_62_5kg": {
+                            "type": "number"
+                        },
+                        "valor_por_bulto_70kg": {
+                            "type": "number"
+                        },
+                        "valor_por_carga_125kg": {
+                            "type": "number"
+                        }
+                    }
+                },
+                "fecha_transaccion": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "moneda": {
+                    "type": "string"
+                },
+                "notas_transaccion": {
+                    "type": "string"
+                },
+                "numero_fase": {
+                    "type": "integer"
+                },
+                "peso_negociado_kg": {
+                    "type": "number"
+                },
+                "precio_por_kg": {
+                    "type": "number"
+                },
+                "unidad_referencia": {
+                    "type": "string"
+                },
+                "valor_total": {
+                    "type": "number"
+                },
+                "vendedor_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "models.Region": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "departamento": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nombre": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.User": {
+            "type": "object",
+            "properties": {
+                "activo": {
+                    "type": "boolean"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "nombre_completo": {
+                    "type": "string"
+                },
+                "region_id": {
+                    "type": "integer"
+                },
+                "rol": {
+                    "type": "string"
+                },
+                "telefono": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.WeightEquivalences": {
+            "type": "object",
+            "properties": {
+                "bultos_62_5kg": {
+                    "type": "number"
+                },
+                "bultos_70kg": {
+                    "type": "number"
+                },
+                "cargas_125kg": {
+                    "type": "number"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "BearerAuth": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: ${DB_HOST:?Set DB_HOST in the root .env}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USER: ${DB_USER:?Set DB_USER in the root .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the root .env}
+      DB_NAME: ${DB_NAME:?Set DB_NAME in the root .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env}
+      PORT: 8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  mysql_data:

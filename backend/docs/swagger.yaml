@@ -1,0 +1,897 @@
+basePath: /
+definitions:
+  handlers.farmRequest:
+    properties:
+      altitud_msnm:
+        type: integer
+      certificaciones:
+        type: string
+      hectareas_cafe:
+        type: number
+      nombre_finca:
+        type: string
+      productor_id:
+        type: integer
+      region_id:
+        type: integer
+      vereda:
+        type: string
+    required:
+    - altitud_msnm
+    - nombre_finca
+    - region_id
+    type: object
+  handlers.harvestDetailResponse:
+    properties:
+      codigo_cosecha:
+        type: string
+      created_at:
+        type: string
+      equivalencias_peso:
+        $ref: '#/definitions/models.WeightEquivalences'
+      estado:
+        type: string
+      fase_actual:
+        type: integer
+      fases:
+        items:
+          $ref: '#/definitions/models.Phase'
+        type: array
+      fecha_inicio:
+        type: string
+      finca:
+        $ref: '#/definitions/models.Farm'
+      finca_id:
+        type: integer
+      id:
+        type: integer
+      intermediario:
+        $ref: '#/definitions/models.User'
+      intermediario_id:
+        type: integer
+      nombre_fase_actual:
+        type: string
+      peso_actual_kg:
+        type: number
+      peso_inicial_kg:
+        type: number
+      proceso:
+        type: string
+      productor:
+        $ref: '#/definitions/models.User'
+      productor_id:
+        type: integer
+      trazabilidad_precios:
+        items:
+          $ref: '#/definitions/models.PriceResponse'
+        type: array
+      updated_at:
+        type: string
+      variedad:
+        type: string
+    type: object
+  handlers.harvestRequest:
+    properties:
+      codigo_cosecha:
+        type: string
+      fecha_inicio:
+        type: string
+      finca_id:
+        type: integer
+      intermediario_id:
+        type: integer
+      peso_inicial_kg:
+        type: number
+      proceso:
+        type: string
+      productor_id:
+        type: integer
+      variedad:
+        type: string
+    required:
+    - codigo_cosecha
+    - finca_id
+    - peso_inicial_kg
+    - proceso
+    - variedad
+    type: object
+  handlers.loginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  handlers.phaseRequest:
+    properties:
+      datos_tecnicos:
+        type: object
+      fecha_fin:
+        type: string
+      fecha_inicio:
+        type: string
+      numero_fase:
+        maximum: 6
+        minimum: 1
+        type: integer
+      observaciones:
+        type: string
+      peso_entrada_kg:
+        type: number
+      peso_salida_kg:
+        type: number
+    required:
+    - numero_fase
+    type: object
+  handlers.priceRequest:
+    properties:
+      comprador_id:
+        type: integer
+      moneda:
+        type: string
+      notas_transaccion:
+        type: string
+      numero_fase:
+        maximum: 6
+        minimum: 1
+        type: integer
+      peso_negociado_kg:
+        type: number
+      precio_por_kg:
+        type: number
+      unidad_referencia:
+        type: string
+      vendedor_id:
+        type: integer
+    required:
+    - comprador_id
+    - numero_fase
+    - peso_negociado_kg
+    - precio_por_kg
+    - vendedor_id
+    type: object
+  handlers.regionRequest:
+    properties:
+      departamento:
+        type: string
+      nombre:
+        type: string
+    required:
+    - departamento
+    - nombre
+    type: object
+  handlers.registerRequest:
+    properties:
+      email:
+        type: string
+      nombre_completo:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      region_id:
+        type: integer
+      rol:
+        type: string
+      telefono:
+        type: string
+    required:
+    - email
+    - nombre_completo
+    - password
+    - rol
+    type: object
+  handlers.textEvidenceRequest:
+    properties:
+      contenido_texto:
+        type: string
+      tipo_evidencia:
+        type: string
+      titulo:
+        type: string
+    required:
+    - contenido_texto
+    - tipo_evidencia
+    type: object
+  handlers.tradeParticipant:
+    properties:
+      id:
+        type: integer
+      nombre_completo:
+        type: string
+      rol:
+        type: string
+    type: object
+  models.Evidence:
+    properties:
+      archivo_url:
+        type: string
+      autor_id:
+        type: integer
+      contenido_texto:
+        type: string
+      cosecha_fase_id:
+        type: integer
+      created_at:
+        type: string
+      duracion_segundos:
+        type: integer
+      id:
+        type: integer
+      mime_type:
+        type: string
+      tipo_evidencia:
+        type: string
+      titulo:
+        type: string
+    type: object
+  models.Farm:
+    properties:
+      altitud_msnm:
+        type: integer
+      certificaciones:
+        type: string
+      created_at:
+        type: string
+      hectareas_cafe:
+        type: number
+      id:
+        type: integer
+      nombre_finca:
+        type: string
+      productor:
+        $ref: '#/definitions/models.User'
+      productor_id:
+        type: integer
+      region:
+        $ref: '#/definitions/models.Region'
+      region_id:
+        type: integer
+      vereda:
+        type: string
+    type: object
+  models.HarvestResponse:
+    properties:
+      codigo_cosecha:
+        type: string
+      created_at:
+        type: string
+      equivalencias_peso:
+        $ref: '#/definitions/models.WeightEquivalences'
+      estado:
+        type: string
+      fase_actual:
+        type: integer
+      fases:
+        items:
+          $ref: '#/definitions/models.Phase'
+        type: array
+      fecha_inicio:
+        type: string
+      finca:
+        $ref: '#/definitions/models.Farm'
+      finca_id:
+        type: integer
+      id:
+        type: integer
+      intermediario:
+        $ref: '#/definitions/models.User'
+      intermediario_id:
+        type: integer
+      nombre_fase_actual:
+        type: string
+      peso_actual_kg:
+        type: number
+      peso_inicial_kg:
+        type: number
+      proceso:
+        type: string
+      productor:
+        $ref: '#/definitions/models.User'
+      productor_id:
+        type: integer
+      trazabilidad_precios:
+        items:
+          $ref: '#/definitions/models.Price'
+        type: array
+      updated_at:
+        type: string
+      variedad:
+        type: string
+    type: object
+  models.Phase:
+    properties:
+      cosecha_id:
+        type: integer
+      created_at:
+        type: string
+      datos_tecnicos:
+        type: object
+      evidencias:
+        items:
+          $ref: '#/definitions/models.Evidence'
+        type: array
+      fecha_fin:
+        type: string
+      fecha_inicio:
+        type: string
+      id:
+        type: integer
+      nombre_fase:
+        type: string
+      numero_fase:
+        type: integer
+      observaciones:
+        type: string
+      peso_entrada_kg:
+        type: number
+      peso_salida_kg:
+        type: number
+      responsable_id:
+        type: integer
+    type: object
+  models.Price:
+    properties:
+      comprador_id:
+        type: integer
+      cosecha_id:
+        type: integer
+      fecha_transaccion:
+        type: string
+      id:
+        type: integer
+      moneda:
+        type: string
+      notas_transaccion:
+        type: string
+      numero_fase:
+        type: integer
+      peso_negociado_kg:
+        type: number
+      precio_por_kg:
+        type: number
+      unidad_referencia:
+        type: string
+      valor_total:
+        type: number
+      vendedor_id:
+        type: integer
+    type: object
+  models.PriceResponse:
+    properties:
+      comprador_id:
+        type: integer
+      cosecha_id:
+        type: integer
+      equivalencias_peso:
+        $ref: '#/definitions/models.WeightEquivalences'
+      equivalencias_precio:
+        properties:
+          valor_por_bulto_62_5kg:
+            type: number
+          valor_por_bulto_70kg:
+            type: number
+          valor_por_carga_125kg:
+            type: number
+        type: object
+      fecha_transaccion:
+        type: string
+      id:
+        type: integer
+      moneda:
+        type: string
+      notas_transaccion:
+        type: string
+      numero_fase:
+        type: integer
+      peso_negociado_kg:
+        type: number
+      precio_por_kg:
+        type: number
+      unidad_referencia:
+        type: string
+      valor_total:
+        type: number
+      vendedor_id:
+        type: integer
+    type: object
+  models.Region:
+    properties:
+      created_at:
+        type: string
+      departamento:
+        type: string
+      id:
+        type: integer
+      nombre:
+        type: string
+    type: object
+  models.User:
+    properties:
+      activo:
+        type: boolean
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      nombre_completo:
+        type: string
+      region_id:
+        type: integer
+      rol:
+        type: string
+      telefono:
+        type: string
+    type: object
+  models.WeightEquivalences:
+    properties:
+      bultos_62_5kg:
+        type: number
+      bultos_70kg:
+        type: number
+      cargas_125kg:
+        type: number
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API REST de trazabilidad y comercialización de café.
+  title: Trazabilidad Cafetera API
+  version: "1.0"
+paths:
+  /api/auth/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credenciales
+        in: body
+        name: credenciales
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.loginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Iniciar sesión
+      tags:
+      - autenticacion
+  /api/auth/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.User'
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Obtener perfil autenticado
+      tags:
+      - autenticacion
+  /api/auth/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de registro
+        in: body
+        name: usuario
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.registerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.User'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Registrar usuario
+      tags:
+      - autenticacion
+  /api/cosechas:
+    get:
+      parameters:
+      - description: Filtrar por región
+        in: query
+        name: region_id
+        type: integer
+      - description: Filtrar por fase
+        in: query
+        name: fase_actual
+        type: integer
+      - description: Filtrar por estado
+        in: query
+        name: estado
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.HarvestResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar cosechas
+      tags:
+      - cosechas
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de cosecha
+        in: body
+        name: cosecha
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.harvestRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.HarvestResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Crear cosecha e inicializar fase 1
+      tags:
+      - cosechas
+  /api/cosechas/{id}:
+    get:
+      parameters:
+      - description: ID de cosecha
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.harvestDetailResponse'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Consultar cosecha completa
+      tags:
+      - cosechas
+  /api/cosechas/{id}/fases:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID de cosecha
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Datos de fase
+        in: body
+        name: fase
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.phaseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Phase'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Registrar o actualizar una fase
+      tags:
+      - fases
+  /api/cosechas/{id}/fases/{faseId}/evidencias:
+    post:
+      consumes:
+      - application/json
+      - multipart/form-data
+      parameters:
+      - description: ID de cosecha
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID de fase
+        in: path
+        name: faseId
+        required: true
+        type: integer
+      - description: Archivo de foto o audio
+        in: formData
+        name: file
+        type: file
+      - description: foto o audio
+        in: formData
+        name: tipo_evidencia
+        type: string
+      - description: Título de evidencia
+        in: formData
+        name: titulo
+        type: string
+      - description: Duración del audio
+        in: formData
+        name: duracion_segundos
+        type: integer
+      - description: Nota de texto
+        in: body
+        name: contenido_texto
+        schema:
+          $ref: '#/definitions/handlers.textEvidenceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Evidence'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Agregar evidencia de texto o archivo a una fase
+      tags:
+      - evidencias
+  /api/cosechas/{id}/precios:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID de cosecha
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Datos de compraventa
+        in: body
+        name: transaccion
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.priceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.PriceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Registrar compraventa y equivalencias de peso/precio
+      tags:
+      - precios
+  /api/fincas:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Farm'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar fincas
+      tags:
+      - fincas
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de finca
+        in: body
+        name: finca
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.farmRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Farm'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Crear finca
+      tags:
+      - fincas
+  /api/regiones:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Region'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Listar regiones
+      tags:
+      - regiones
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Datos de región
+        in: body
+        name: region
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.regionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Region'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Crear región
+      tags:
+      - regiones
+  /api/usuarios:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/handlers.tradeParticipant'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Listar participantes disponibles para compraventas
+      tags:
+      - usuarios
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "503":
+          description: Service Unavailable
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Estado de la API y base de datos
+      tags:
+      - sistema
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

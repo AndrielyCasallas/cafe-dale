@@ -1,0 +1,10 @@
+services:
+  api:
+    networks:
+      - default
+      - external-db
+
+networks:
+  external-db:
+    name: ${DB_DOCKER_NETWORK:?Set DB_DOCKER_NETWORK in the root .env or with --env-file ../.env}
+    external: true
