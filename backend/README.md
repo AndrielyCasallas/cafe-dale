@@ -17,10 +17,9 @@ cd backend
 
 La aplicación web escucha en `http://localhost:3000`; la API en
 `http://localhost:8081` (Swagger en `/swagger/index.html`, salud en `/health`).
-El único archivo de configuración es `.env` en la raíz y contiene los datos de
-conexión a MySQL, la red Docker, el secreto JWT y los puertos. El contenedor API
-se conecta a MySQL mediante `DB_HOST` y `DB_DOCKER_NETWORK`. La base existente
-debe tener el esquema de `sql/init.sql`.
+El único archivo de configuración es `.env` en la raíz; usa `MYSQL_HOST`,
+`MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER` y `MYSQL_PASSWORD` para conectarse
+a una instancia MySQL existente. La base debe tener el esquema de `sql/init.sql`.
 
 Si necesita levantar solo la API desde este directorio, pase el `.env` de la
 raíz explícitamente:
@@ -37,11 +36,9 @@ Los contenedores de proyectos Compose distintos no comparten DNS ni red automát
 docker compose --env-file ../.env -f docker-compose.yml -f docker-compose.external-db.yml up --build -d
 ```
 
-En el `.env` de la raíz, establece `DB_DOCKER_NETWORK` al nombre real de esa
-red. El contenedor MySQL también debe estar conectado a ella con el alias
-configurado en `DB_HOST`. Si MySQL está en otro servidor, usa su nombre DNS/IP
-accesible desde el contenedor y su puerto en `DB_PORT`. Para este Compose
-alternativo, usa también `--env-file ../.env`.
+Si MySQL está en otro contenedor, conecta API y MySQL a una red Docker externa
+común y usa su alias como `MYSQL_HOST`. Para este Compose alternativo, usa
+`--env-file ../.env` y define `DB_DOCKER_NETWORK` en el entorno de Compose.
 
 Para iniciar sesión de desarrollo, las cuentas semilla usan la contraseña `password`:
 

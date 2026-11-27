@@ -5,20 +5,17 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      DB_HOST: ${DB_HOST:?Set DB_HOST in the root .env}
-      DB_PORT: ${DB_PORT:-3306}
-      DB_USER: ${DB_USER:?Set DB_USER in the root .env}
-      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the root .env}
-      DB_NAME: ${DB_NAME:?Set DB_NAME in the root .env}
+      DB_HOST: ${MYSQL_HOST:?Set MYSQL_HOST in the root .env}
+      DB_PORT: ${MYSQL_PORT:-3306}
+      DB_USER: ${MYSQL_USER:?Set MYSQL_USER in the root .env}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in the root .env}
+      DB_NAME: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in the root .env}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env}
       PORT: 8080
     ports:
       - "${API_PORT:-8081}:8080"
     volumes:
       - ./backend/uploads:/app/uploads
-    networks:
-      - default
-      - existing-mysql
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
       interval: 10s
@@ -47,8 +44,3 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
-
-networks:
-  existing-mysql:
-    name: ${DB_DOCKER_NETWORK:-mysql_visor_phpmyadmin_default}
-    external: true

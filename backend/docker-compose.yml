@@ -4,11 +4,11 @@ services:
       context: .
       dockerfile: Dockerfile
     environment:
-      DB_HOST: ${DB_HOST:?Set DB_HOST in the root .env}
-      DB_PORT: ${DB_PORT:-3306}
-      DB_USER: ${DB_USER:?Set DB_USER in the root .env}
-      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the root .env}
-      DB_NAME: ${DB_NAME:?Set DB_NAME in the root .env}
+        DB_HOST: ${MYSQL_HOST:?Set MYSQL_HOST in the root .env}
+        DB_PORT: ${MYSQL_PORT:-3306}
+        DB_USER: ${MYSQL_USER:?Set MYSQL_USER in the root .env}
+        DB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in the root .env}
+        DB_NAME: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in the root .env}
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env}
       PORT: 8080
     extra_hosts:
